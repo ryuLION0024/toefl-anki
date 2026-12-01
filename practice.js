@@ -582,9 +582,9 @@ function startInterview(id) {
       }, 1000);
     };
     $("#tpl").onclick = () => {
-      const sample = D.templates.find((t) => t.note && norm(t.note) === norm(q));
+      const samples = D.templates.filter((t) => t.note && norm(t.note) === norm(q));
       const box = (t) => `<section class="panel"><h2>${esc(t.title)}${badge(t)}</h2><p class="pre">${esc(plain(t.text))}</p>${t.ja ? `<details class="jabox"><summary>和訳</summary><p class="ja pre">${esc(t.ja)}</p></details>` : ""}</section>`;
-      $("#ref").innerHTML = (tplFor(i).map(box).join("") || `<p class="muted">型が見つかりません</p>`) + (sample ? box({ ...sample, title: `この質問の${sample.title}` }) : "");
+      $("#ref").innerHTML = (tplFor(i).map(box).join("") || `<p class="muted">型が見つかりません</p>`) + samples.map((x) => box({ ...x, title: `この質問の${x.title}` })).join("");
     };
     $("#next").onclick = () => { stopAnswer(); stt.stop(); run.i++; if (run.i < 4) show(); else summary(); window.scrollTo(0, 0); };
   };
